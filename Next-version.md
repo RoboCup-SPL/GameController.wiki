@@ -1,0 +1,50 @@
+design goals:
+
+-   clear separation into rules logic and user interface
+    -   was already a goal of the current GC when it was started in 2012
+        -   in comparison to the pre-2013 GC, this goal was actually achieved (i.e. actions do not need to directly update the UI anymore)
+    -   however, both are still tightly coupled through function calls
+    -   it would be good if the rules logic was a library/server/whatever that could be used by different software (e.g. simulators)
+-   concepts that are close in the rules should be close in the code
+    -   this is not the case now
+    -   the class AdvancedData handles pretty much of the logic (probably too much)
+        -   besides that, the Log needs to know much about the internal structure of AdvancedData to be able to go back in time, which is not good
+-   testability
+    -   at least when considering the "undo" feature, manually testing every feature of the GameController is unfeasible
+-   extensibility for future rule changes
+    -   obviously necessary, but very hard to achieve because noone can tell the future
+-   include the "active" part of the referees in the project (as a second "library" next to the "core logic")
+    -   B-Human's "autoreferee" (<https://github.com/bhuman/BHumanCodeRelease/blob/master/Src/Controller/GameController.cpp>) can automatically place robots and proceed game states (i.e. ready -> set when no robot moves, set -> playing after 5s, goals, free kicks)
+        -   it would be nice to be included, with some interface by which it gets the state of the world
+    -   advantage: there is a "reference implementation" of a referee which complements the rules
+    -   also opens the door for automatic referees based on ceiling cameras
+
+other requirements:
+
+-   works cross-platform
+-   what the GC sends to the robots must be "states", not "events", due to unreliable communication and robots being restarted during the game
+
+ideas:
+
+-   GameController text logs
+
+    -   contain the list of actions
+    -   current main usage: converted to CSV by LogAnalyzer, which is then put into an Apple Numbers table by Thomas Röfer (which to my knowledge only exists on his computer) that creates the statistics PDF (<https://spl.robocup.org/wp-content/uploads/2019/07/RoboCup2019Statistics.pdf>)
+    -   the integration of statistics / transformation into a database could be done by software that is part of the GC distribution
+    -   see <https://ssl.robocup.org/match-statistics/> for what the SSL has
+-   GameController/TCM logs
+
+    -   can be a valuable source of data, e.g. for opponent behavior modeling
+    -   currently use Java Serialization, which impedes their usage from Python/whatever
+    -   I wrote Protobuf descriptions for the data stored in those logs + a java program which converts TCM logs to protobuf, but while we're at rewriting the GC altogether, it's of course a good idea to let the GC/TCM write protobuf (or whatever format is more suitable than Java Serialization) directly
+-   What kind of interface between core and UI?
+
+    1.  Core is a (C++?) library, exports its functionality via classes/whatever
+      -   simple, no overhead when calling from a C++ program
+      -   necessity to have interfacing code for Java/Python/web based frontend/whatever (might be eased by automatic wrapper generators)
+    1.  sockets
+      -   timing issues?
+      -   need to start a second process in the "simulator scenario"
+    1.  REST(like) API
+      -   seems to be used by SSL GameController
+      -   probably hard/impossible to handle non-real-time scenarios

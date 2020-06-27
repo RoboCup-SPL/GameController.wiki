@@ -36,7 +36,6 @@ ideas:
   - see https://ssl.robocup.org/match-statistics/ for what the SSL has
   - replay feature, in case the GameController crashes or runs out of power (ran out of power 2019 German Open)
     - may also help when undoing, to instead replay all previous events
-    - supporting startup scripts (which is basically the same as replaying an action log) aligns well with [Issue 39](https://github.com/bhuman/GameController/issues/39) 
 - GameController/TCM logs
   - can be a valuable source of data, e.g. for opponent behavior modeling
   - currently use Java Serialization, which impedes their usage from Python/whatever
@@ -57,3 +56,13 @@ ideas:
   4. gRPC-Web
     - Would work well if gRPC (protocol buffers-based) is used for communication between the backend modules (microservices)
     - preferred by Jayen as he's a web developer and believes modern frontends should be made for the web
+
+UX thoughts:
+* start/resume from command line
+* most keyboard shortcuts visible in interface
+* f1/? help
+* ctrl-z to undo
+* manual override of score or time
+* text-to-speech when action is taken or undone, or to notify side refs of upcoming unpenalty
+* can press player before penalty
+* mobile interface for testing robots by yourself

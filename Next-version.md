@@ -66,3 +66,4 @@ UX thoughts:
 * text-to-speech when action is taken or undone, or to notify side refs of upcoming unpenalty
 * can press player before penalty
 * mobile interface for testing robots by yourself
+* change visuals at runtime (e.g. swap sides)

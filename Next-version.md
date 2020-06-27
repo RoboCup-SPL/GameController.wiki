@@ -53,3 +53,6 @@ ideas:
     - seems to be used by SSL GameController
     - probably hard/impossible to handle non-real-time scenarios
     - preferred by Jayen as he's a web developer and believes modern frontends should be made for the web
+  4. gRPC-Web
+    - Would work well if gRPC (protocol buffers-based) is used for communication between the backend modules (microservices)
+    - preferred by Jayen as he's a web developer and believes modern frontends should be made for the web

@@ -69,3 +69,4 @@ UX thoughts:
 * mobile interface for testing robots by yourself
 * change visuals at runtime (e.g. swap sides)
 * show secondary state (e.g. free kick) & secondary time
+* setup page/mode - teams, colors, kickoff

@@ -62,9 +62,10 @@ UX thoughts:
 * start/resume from command line
 * most keyboard shortcuts visible in interface
 * f1/? help
-* ctrl-z to undo
+* ctrl-z to undo, ctrl-shift-z to redo?
 * manual override of score or time
 * text-to-speech when action is taken or undone, or to notify side refs of upcoming unpenalty
 * can press player before penalty
 * mobile interface for testing robots by yourself
 * change visuals at runtime (e.g. swap sides)
+* show secondary state (e.g. free kick) & secondary time

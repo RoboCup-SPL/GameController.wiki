@@ -72,5 +72,5 @@ UX thoughts:
 * setup page/mode - teams, colors, kickoff
 * future actions (upcoming unpenalise robots)
 * showing actions on-demand (penalize -> team -> player)
-  * how to show player states?
-  * radial/circular menus?
+  * still show player states, but don't make them buttons - show them when you click on the player
+  * radial/circular menus

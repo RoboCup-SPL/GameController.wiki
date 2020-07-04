@@ -71,3 +71,6 @@ UX thoughts:
 * show secondary state (e.g. free kick) & secondary time
 * setup page/mode - teams, colors, kickoff
 * future actions (upcoming unpenalise robots)
+* showing actions on-demand (penalize -> team -> player)
+  * how to show player states?
+  * radial/circular menus?

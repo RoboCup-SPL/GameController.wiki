@@ -75,3 +75,4 @@ UX thoughts:
   * still show player states, but don't make them buttons - show them when you click on the player
   * radial/circular menus
 * one button per penalty (or one button for penalties) and one button for cards?
+* test mode decided at launch time, not at runtime

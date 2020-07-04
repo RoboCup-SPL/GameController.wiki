@@ -74,3 +74,4 @@ UX thoughts:
 * showing actions on-demand (penalize -> team -> player)
   * still show player states, but don't make them buttons - show them when you click on the player
   * radial/circular menus
+* one button per penalty (or one button for penalties) and one button for cards?

@@ -76,3 +76,4 @@ UX thoughts:
   * radial/circular menus
 * one button per penalty (or one button for penalties) and one button for cards?
 * test mode decided at launch time, not at runtime
+* https://docs.google.com/presentation/d/1Z20upU4ukHemybueBlgu0WY4Enty0MEOVYLvdbPUxic/edit?usp=sharing
